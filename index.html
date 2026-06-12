@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>FILXYU APP</title>
+
+<style>
+
+body{
+background:#000;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+.box{
+
+width:320px;
+margin:120px auto;
+padding:25px;
+
+border:2px solid lime;
+border-radius:20px;
+
+}
+
+input{
+
+width:90%;
+padding:12px;
+margin:10px;
+
+border-radius:10px;
+
+}
+
+
+button{
+
+padding:12px 30px;
+
+background:lime;
+border:0;
+
+border-radius:10px;
+
+}
+
+
+#home{
+
+display:none;
+
+}
+
+
+.search{
+
+margin-top:100px;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="box" id="login">
+
+
+<h1>FILXYU</h1>
+
+
+<input id="user"
+placeholder="Username">
+
+
+<input id="pw"
+type="password"
+placeholder="Password">
+
+
+<button onclick="create()">
+CREATE
+</button>
+
+
+</div>
+
+
+
+
+
+<div id="home">
+
+
+<h1>FILXYU APP</h1>
+
+
+<div class="search">
+
+
+<input placeholder="Cari...">
+
+
+</div>
+
+
+</div>
+
+
+
+
+<script>
+
+
+function create(){
+
+
+let user =
+document.getElementById("user").value;
+
+
+let pw =
+document.getElementById("pw").value;
+
+
+
+if(user=="" || pw==""){
+
+alert("Isi username dan password");
+
+return;
+
+}
+
+
+
+localStorage.setItem(
+"user",
+user
+);
+
+
+localStorage.setItem(
+"pw",
+pw
+);
+
+
+
+localStorage.setItem(
+"time",
+Date.now()
+);
+
+
+
+buka();
+
+
+}
+
+
+
+function buka(){
+
+
+document.getElementById("login").style.display="none";
+
+
+document.getElementById("home").style.display="block";
+
+
+}
+
+
+
+
+let waktu =
+localStorage.getItem("time");
+
+
+
+if(waktu){
+
+
+let hari =
+(Date.now()-waktu)
+/(1000*60*60*24);
+
+
+
+if(hari < 7){
+
+buka();
+
+}
+
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
